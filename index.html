@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakshatha M — Data Analyst Portfolio</title>
+<meta name="description" content="Portfolio of Rakshatha M, Data Analyst skilled in SQL, Python, Excel, Power BI and Tableau.">
+<meta name="theme-color" content="#04100f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04100f;
+  --bg2:#071918;
+  --card:#0a2220;
+  --line:rgba(94,234,212,.16);
+  --text:#e8fbf8;
+  --muted:#8fb5b0;
+  --teal:#14b8a6;
+  --teal-2:#2dd4bf;
+  --teal-3:#5eead4;
+  --ink:#021412;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+::selection{background:var(--teal);color:var(--ink)}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin:auto}
+section{position:relative;padding-block:clamp(72px,11vw,150px)}
+
+/* grain + glow */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 500px at 85% -5%,rgba(20,184,166,.18),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(45,212,191,.08),transparent 60%)}
+main,header,footer{position:relative;z-index:1}
+
+/* progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-3));z-index:200}
+
+/* preloader */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:300;display:flex;align-items:flex-end;justify-content:space-between;padding:var(--pad);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}
+#loader .name{font:600 clamp(18px,3vw,28px) var(--display);letter-spacing:.02em}
+#loader .count{font:700 clamp(80px,18vw,240px)/0.8 var(--display);color:var(--teal-2)}
+
+/* cursor */
+.cursor{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--teal-2);pointer-events:none;z-index:250;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .25s,height .25s,opacity .25s;opacity:0}
+.cursor.big{width:64px;height:64px}
+@media (hover:none),(max-width:900px){.cursor{display:none}}
+
+/* header */
+header.top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);transition:background .3s,padding .3s,backdrop-filter .3s}
+header.top.scrolled{background:rgba(4,16,15,.72);backdrop-filter:blur(14px);padding-block:14px;border-bottom:1px solid var(--line)}
+.logo{font:700 20px var(--display);display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--teal-2);box-shadow:0 0 14px var(--teal)}
+.nav-right{display:flex;align-items:center;gap:26px}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.nav-links a{position:relative;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--teal-3)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;background:var(--teal);color:var(--ink);font:600 14px var(--display);border:0;cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s}
+.btn:hover{background:var(--teal-3);box-shadow:0 10px 30px rgba(20,184,166,.35)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal-2);color:var(--teal-3);background:rgba(20,184,166,.08);box-shadow:none}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--text);transition:.3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:26px}
+.burger.open span:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){top:21px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;background:var(--bg2);z-index:90;display:flex;flex-direction:column;justify-content:center;padding:var(--pad);gap:6px;clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .7s cubic-bezier(.77,0,.18,1);visibility:hidden}
+.menu.open{clip-path:circle(150% at calc(100% - 44px) 40px);visibility:visible}
+.menu a{font:700 clamp(38px,11vw,72px)/1.15 var(--display);display:flex;gap:16px;align-items:baseline}
+.menu a small{font:500 14px var(--body);color:var(--teal-2)}
+.menu a:hover{color:var(--teal-2)}
+@media (max-width:900px){.nav-links,.nav-right .btn{display:none}.burger{display:block}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:130px;padding-bottom:40px}
+.hero .tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--teal-3);border:1px solid var(--line);padding:8px 16px;border-radius:999px;width:fit-content;margin-bottom:30px;background:rgba(20,184,166,.06)}
+.hero .tag b{width:8px;height:8px;border-radius:50%;background:var(--teal-2);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.6)}100%{box-shadow:0 0 0 12px transparent}}
+.hero h1{font:700 clamp(44px,11.6vw,200px)/.9 var(--display);letter-spacing:-.04em}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line span{display:block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.hero h1.in .line span{transform:none}
+.hero h1 .line:nth-child(2) span{transition-delay:.12s}
+.hero h1 em{font-style:normal;color:var(--teal-2)}
+.hero h1 .sub{font-size:.52em;letter-spacing:-.03em;margin-top:.08em}
+.hero-row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:48px;align-items:end}
+.hero-row p{font-size:clamp(16px,1.6vw,20px);color:var(--muted);max-width:560px}
+.hero-row p strong{color:var(--text);font-weight:500}
+.hero-cta{display:flex;gap:14px;justify-content:flex-end;flex-wrap:wrap}
+.role{display:inline-block;color:var(--teal-3);min-width:1ch}
+.scroll-hint{display:flex;justify-content:space-between;margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (max-width:800px){.hero-row{grid-template-columns:1fr}.hero-cta{justify-content:flex-start}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2);position:relative;z-index:1}
+.track{display:flex;gap:48px;width:max-content;animation:mq 32s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font:600 clamp(28px,5vw,56px) var(--display);white-space:nowrap;display:flex;align-items:center;gap:48px;color:transparent;-webkit-text-stroke:1px var(--teal-2)}
+.track span::after{content:"✦";color:var(--teal);-webkit-text-stroke:0;font-size:.5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section heads */
+.eyebrow{display:flex;align-items:center;gap:14px;font:500 13px var(--body);color:var(--teal-2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--teal-2)}
+.title{font:700 clamp(36px,6.5vw,96px)/1 var(--display);letter-spacing:-.03em;max-width:15ch}
+.title em{font-style:normal;color:var(--teal-2)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,100px);margin-top:60px}
+.about-grid .lead{font:500 clamp(20px,2.4vw,32px)/1.4 var(--display);color:var(--text)}
+.about-grid .lead span{color:var(--teal-2)}
+.about-grid p{color:var(--muted);margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg2)}
+.stat{padding:30px 26px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{display:block;font:700 clamp(34px,4.6vw,64px)/1 var(--display);color:var(--teal-2)}
+.stat span{font-size:13px;color:var(--muted)}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* skills */
+.skill-list{margin-top:60px;border-top:1px solid var(--line)}
+.skill{display:grid;grid-template-columns:70px 1fr 1.3fr;gap:20px;align-items:center;padding:30px 12px;border-bottom:1px solid var(--line);position:relative;transition:padding .35s,background .35s}
+.skill::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,184,166,.12),transparent);opacity:0;transition:opacity .35s}
+.skill:hover{padding-left:28px}
+.skill:hover::before{opacity:1}
+.skill>*{position:relative}
+.skill .n{font:500 14px var(--body);color:var(--teal-2)}
+.skill h3{font:600 clamp(22px,3vw,40px) var(--display);letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chip{padding:7px 15px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--teal-3);background:rgba(20,184,166,.05);transition:.25s}
+.skill:hover .chip{border-color:rgba(45,212,191,.5)}
+@media (max-width:800px){.skill{grid-template-columns:40px 1fr}.chips{grid-column:1/-1;justify-content:flex-start}}
+
+/* experience */
+.exp{margin-top:60px;display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(30px,6vw,100px);padding:44px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,var(--card),var(--bg2));position:relative;overflow:hidden}
+.exp::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.22),transparent 70%)}
+.exp .when{font-size:14px;color:var(--teal-2);margin-bottom:12px}
+.exp h3{font:700 clamp(28px,3.6vw,48px)/1.1 var(--display);letter-spacing:-.02em}
+.exp .org{color:var(--muted);margin-top:10px}
+.exp h4{font:600 20px var(--display);color:var(--teal-3);margin-bottom:18px}
+.exp li,.proj-body li{position:relative;padding-left:26px;margin-bottom:12px;color:var(--muted)}
+.exp li::before,.proj-body li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:2px;background:var(--teal)}
+@media (max-width:800px){.exp{grid-template-columns:1fr;padding:28px}}
+
+/* projects */
+.proj-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+.projects{margin-top:60px;display:grid;gap:34px}
+.proj{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:var(--bg2);transition:border-color .4s,transform .5s cubic-bezier(.16,1,.3,1)}
+.proj:nth-child(even){grid-template-columns:1fr 1.1fr}
+.proj:nth-child(even) .visual{order:2}
+.proj:hover{border-color:rgba(45,212,191,.5);transform:translateY(-6px)}
+.visual{position:relative;min-height:420px;background:radial-gradient(500px 300px at 30% 20%,rgba(45,212,191,.28),transparent 70%),linear-gradient(160deg,#0b2b28,#051614);overflow:hidden;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.visual .num{font:700 clamp(80px,12vw,170px)/.8 var(--display);color:transparent;-webkit-text-stroke:1px rgba(94,234,212,.35);transition:transform .6s}
+.proj:hover .visual .num{transform:translateX(12px)}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:rgba(4,16,15,.6);border:1px solid var(--line);border-radius:14px;padding:12px 14px;backdrop-filter:blur(6px)}
+.kpi small{display:block;font-size:11px;color:var(--muted)}
+.kpi b{font:700 20px var(--display);color:var(--teal-3)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:10px}
+.bars i{flex:1;background:linear-gradient(to top,var(--teal),var(--teal-3));border-radius:6px 6px 0 0;height:0;transition:height 1.2s cubic-bezier(.16,1,.3,1);opacity:.9}
+.proj.in .bars i{height:var(--h)}
+.proj-body{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.proj-body .idx{font-size:13px;color:var(--teal-2);letter-spacing:.14em;text-transform:uppercase}
+.proj-body h3{font:700 clamp(28px,3.4vw,46px)/1.08 var(--display);letter-spacing:-.025em;margin:12px 0 18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tools span{font-size:12px;padding:5px 13px;border-radius:999px;background:rgba(20,184,166,.12);color:var(--teal-3);border:1px solid var(--line)}
+.proj-body ul{margin-bottom:26px}
+.proj-body li{font-size:15px;margin-bottom:9px}
+@media (max-width:900px){.proj,.proj:nth-child(even){grid-template-columns:1fr}.proj:nth-child(even) .visual{order:0}.visual{min-height:340px}}
+
+.board{margin-top:40px;padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:26px;background:var(--bg2)}
+.board header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.board h3{font:600 24px var(--display)}
+.badge{font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--teal-2);color:var(--teal-3)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.panel h4{font:500 14px var(--display);margin-bottom:12px}
+.br{display:grid;grid-template-columns:82px 1fr 52px;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:10px}
+.tr i{display:block;height:10px;width:0;border-radius:9px;background:var(--teal-2);transition:width 1.4s}
+.board.in .tr i{width:var(--w)}
+@media (max-width:900px){.tiles{grid-template-columns:1fr 1fr}.panels{grid-template-columns:1fr}}
+
+/* education */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
+.card{padding:34px;border:1px solid var(--line);border-radius:24px;background:var(--bg2);transition:.4s;position:relative;overflow:hidden}
+.card:hover{border-color:rgba(45,212,191,.5);transform:translateY(-5px);background:var(--card)}
+.card .yr{font-size:13px;color:var(--teal-2);letter-spacing:.1em}
+.card h3{font:600 clamp(20px,2.2vw,28px)/1.2 var(--display);margin:12px 0 8px}
+.card p{color:var(--muted);font-size:15px}
+.card .score{display:inline-block;margin-top:20px;padding:8px 18px;border-radius:999px;background:rgba(20,184,166,.14);color:var(--teal-3);font:600 14px var(--display)}
+@media (max-width:800px){.edu-grid{grid-template-columns:1fr}}
+
+/* certs + objective */
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:60px}
+.cert{display:flex;gap:22px;align-items:center}
+.cert .ic{flex:none;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--teal),var(--teal-3));display:grid;place-items:center;color:var(--ink)}
+.cert .ic svg{width:30px;height:30px}
+.cert h3{font:600 20px/1.25 var(--display)}
+.cert p{margin-top:4px}
+.objective{margin-top:100px;text-align:center}
+.objective q{display:block;font:500 clamp(22px,3.4vw,46px)/1.3 var(--display);letter-spacing:-.02em;max-width:26ch;margin:24px auto 0;quotes:none}
+.objective q em{font-style:normal;color:var(--teal-2)}
+@media (max-width:800px){.cert-grid{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--teal);color:var(--ink);border-radius:40px 40px 0 0;margin-top:40px}
+.contact .eyebrow{color:var(--ink)}.contact .eyebrow::before{background:var(--ink)}
+.contact .big{display:block;font:700 clamp(40px,10.5vw,170px)/.95 var(--display);letter-spacing:-.045em;margin:20px 0 50px;transition:letter-spacing .5s}
+.contact .big:hover{letter-spacing:-.02em}
+.contact .big span{display:block;color:rgba(2,20,18,.55)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.links li{border-top:1px solid rgba(2,20,18,.25)}
+.links a{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:600 clamp(16px,2vw,22px) var(--display);word-break:break-word;transition:padding .3s}
+.links a:hover{padding-left:14px}
+.links small{display:block;font:400 12px var(--body);opacity:.65;margin-bottom:2px}
+.links li:last-child{border-bottom:1px solid rgba(2,20,18,.25)}
+form{display:grid;gap:14px}
+form input,form textarea{width:100%;padding:16px 20px;border-radius:16px;border:1.5px solid rgba(2,20,18,.3);background:rgba(255,255,255,.18);font:400 15px var(--body);color:var(--ink);outline:none;transition:.25s}
+form input::placeholder,form textarea::placeholder{color:rgba(2,20,18,.6)}
+form input:focus,form textarea:focus{border-color:var(--ink);background:rgba(255,255,255,.34)}
+form textarea{min-height:130px;resize:vertical}
+form .btn{background:var(--ink);color:var(--teal-3);justify-self:start}
+form .btn:hover{background:#000;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.formmsg{font-size:14px;min-height:20px}
+footer{background:var(--teal);color:var(--ink);padding:30px var(--pad) 36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;border-top:1px solid rgba(2,20,18,.2)}
+footer a{font-weight:600}
+@media (max-width:800px){.contact-grid{grid-template-columns:1fr}.contact{border-radius:28px 28px 0 0}}
+
+#top-btn{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--teal);color:var(--ink);border:0;cursor:pointer;z-index:80;display:grid;place-items:center;opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s}
+#top-btn.show{opacity:1;transform:none;pointer-events:auto}
+#top-btn:hover{background:var(--teal-3)}
+
+
+/* ai animations + charts */
+.hero{isolation:isolate}
+#neural{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55;pointer-events:none}
+.visual{gap:18px}
+.dash{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:500px){.visual{padding:18px}.kpi{padding:10px 8px}.kpi b{font-size:15px}.donuts{grid-template-columns:1fr}}
+.visual::after{content:"";position:absolute;left:0;right:0;top:-80px;height:80px;background:linear-gradient(transparent,rgba(94,234,212,.14));border-bottom:1px solid rgba(94,234,212,.55);animation:scan 4.5s linear infinite;pointer-events:none}
+@keyframes scan{to{top:100%}}
+.donuts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.donut{background:rgba(4,16,15,.6);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
+.donut svg{width:72px;height:72px;flex:none}
+.donut circle{fill:none;stroke-width:4;stroke:rgba(94,234,212,.14)}
+.donut .arc{stroke:var(--teal-2);stroke-dasharray:0 100;transition:stroke-dasharray 1.6s cubic-bezier(.16,1,.3,1)}
+.proj.in .donut .arc{stroke-dasharray:var(--v) 100}
+.donut b{display:block;font:700 18px var(--display);color:var(--teal-3)}
+.rate{margin-top:10px;font-size:12px;color:var(--muted)}
+.rate div{display:grid;grid-template-columns:90px 1fr 48px;gap:10px;align-items:center;margin-top:6px}
+.rate i{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--teal),var(--teal-3));width:0;transition:width 1.6s}
+.proj.in .rate i{width:var(--w)}
+.flow{width:100%;height:auto;margin-top:10px}
+.flow path{stroke:var(--teal-2);stroke-width:2;fill:none;stroke-dasharray:6 8;animation:dash 1s linear infinite}
+.flow rect{fill:#04100f;stroke:var(--teal)}
+.flow text{fill:var(--text);font:500 13px var(--body);text-anchor:middle}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.insight{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(4,16,15,.75);font-size:13px;min-height:84px;position:relative}
+.insight small{display:block;color:var(--teal-2);letter-spacing:.1em;margin-bottom:4px}
+.matrix{margin-top:40px;overflow-x:auto}
+.matrix table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.matrix caption{text-align:left;color:var(--muted);margin-bottom:12px}
+.matrix th,.matrix td{padding:12px;border-bottom:1px solid var(--line);text-align:center}
+.matrix th:first-child{text-align:left}
+.matrix td::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--teal-2);animation:pulse 1.8s infinite}
+
+@media (prefers-reduced-motion:reduce){
+  .visual::after,#neural{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.hero h1 .line span{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="loader"><div class="name">Rakshatha M</div><div class="count" id="count">0</div></div>
+<div class="cursor" id="cursor"></div>
+
+<header class="top" id="header">
+  <a href="#home" class="logo"><i></i>Rakshatha M</a>
+  <div class="nav-right">
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a>
+    </nav>
+    <a href="#contact" class="btn">Let's talk <span>→</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Mobile">
+  <a href="#about"><small>01</small>About</a>
+  <a href="#skills"><small>02</small>Skills</a>
+  <a href="#experience"><small>03</small>Experience</a>
+  <a href="#projects"><small>04</small>Projects</a>
+  <a href="#education"><small>05</small>Education</a>
+  <a href="#contact"><small>06</small>Contact</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero wrap" id="home">
+  <canvas id="neural" aria-hidden="true"></canvas>
+  <div class="tag"><b></b> Open to Data Analyst opportunities</div>
+  <h1 id="h1">
+    <span class="line"><span>Rakshatha M</span></span>
+    <span class="line sub"><span><em>Data Analyst</em></span></span>
+  </h1>
+  <div class="hero-row">
+    <p class="rv">I turn raw data into <strong>clear insights</strong> using SQL, Python, Excel, Power&nbsp;BI and Tableau. Currently focused on <span class="role" id="role"></span></p>
+    <div class="hero-cta rv d1">
+      <a href="#projects" class="btn">View my work <span>↓</span></a>
+      <a href="#contact" class="btn ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Data Analyst · Namakkal, Tamil Nadu</span><span>Scroll ↓</span></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="track"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="wrap">
+  <div class="eyebrow rv">01 — About</div>
+  <h2 class="title rv">Insights that drive <em>decisions</em></h2>
+  <div class="about-grid">
+    <p class="lead rv">I'm a Data Analyst with a strong foundation in <span>SQL, Python, Advanced Excel, Power BI and Tableau.</span></p>
+    <div class="rv d1">
+      <p>I have skills in data cleaning, exploratory data analysis, data visualization and insight generation. I enjoy transforming raw data into meaningful insights that support informed, data-driven decision-making.</p>
+      <p>I'm interested in collaborating on meaningful analytical projects and contributing to business growth through data-driven solutions.</p>
+    </div>
+  </div>
+  <div class="stats rv">
+    <div class="stat"><b data-count="50000" data-suffix="+">0</b><span>Records per project analyzed</span></div>
+    <div class="stat"><b data-count="2">0</b><span>Dashboard projects</span></div>
+    <div class="stat"><b data-count="5">0</b><span>Core tools mastered</span></div>
+    <div class="stat"><b data-count="2">0</b><span>Certifications</span></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="wrap">
+  <div class="eyebrow rv">02 — Technical Skills</div>
+  <h2 class="title rv">My analytical <em>toolkit</em></h2>
+  <div class="skill-list">
+    <div class="skill rv"><span class="n">/01</span><h3>Programming &amp; Querying</h3><div class="chips"><span class="chip">SQL</span><span class="chip">Python</span></div></div>
+    <div class="skill rv"><span class="n">/02</span><h3>Data Visualization</h3><div class="chips"><span class="chip">Power BI</span><span class="chip">Tableau</span></div></div>
+    <div class="skill rv"><span class="n">/03</span><h3>Data Analysis Tools</h3><div class="chips"><span class="chip">Advanced Microsoft Excel</span></div></div>
+    <div class="skill rv"><span class="n">/04</span><h3>Analytical Skills</h3><div class="chips"><span class="chip">Data Cleaning</span><span class="chip">Exploratory Data Analysis</span><span class="chip">Descriptive Statistics</span><span class="chip">Insight Generation</span></div></div>
+    <div class="skill rv"><span class="n">/05</span><h3>Reporting &amp; Analytics</h3><div class="chips"><span class="chip">KPI Tracking</span><span class="chip">Dashboard Development</span><span class="chip">Data Visualization</span></div></div>
+  </div>
+  <div class="matrix rv"><table><caption>Tools applied in my projects</caption><tr><th></th><th>HR Analytics</th><th>Banking Analytics</th></tr><tr><th scope="row">SQL</th><td aria-label="Used"></td><td aria-label="Used"></td></tr><tr><th scope="row">Power BI</th><td aria-label="Used"></td><td aria-label="Used"></td></tr><tr><th scope="row">Excel</th><td aria-label="Used"></td><td aria-label="Used"></td></tr><tr><th scope="row">Tableau</th><td aria-label="Used"></td><td aria-label="Used"></td></tr></table></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="wrap">
+  <div class="eyebrow rv">03 — Experience</div>
+  <h2 class="title rv">Where I've <em>worked</em></h2>
+  <article class="exp rv">
+    <div>
+      <div class="when">January 2025 – March 2025</div>
+      <h3>Data Analyst Intern</h3>
+      <div class="org">Innoknowex · Bangalore</div>
+    </div>
+    <div style="position:relative;z-index:1">
+      <h4>Project: Credit Card Fraud Detection</h4>
+      <ul>
+        <li>Analyzed credit card transaction data to identify patterns distinguishing fraudulent transactions from genuine ones.</li>
+        <li>Cleaned and prepared datasets, handled missing values, and performed exploratory data analysis.</li>
+        <li>Visualized fraud trends to identify and highlight high-risk transactions.</li>
+        <li>Summarized analytical findings and presented insights into how fraudulent activities could be detected earlier.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow rv">04 — Selected Projects</div>
+      <h2 class="title rv">Dashboards that <em>tell stories</em></h2>
+    </div>
+  </div>
+  <div class="projects">
+
+    <article class="proj rv">
+      <div class="visual">
+        <div class="num">01</div>
+        <div>
+          <div class="dash">
+            <div class="kpi"><small>Employee records</small><b>50,000</b></div>
+            <div class="kpi"><small>Tracked KPI</small><b>Attrition</b></div>
+            <div class="kpi"><small>Tracked KPI</small><b>Avg salary</b></div>
+          </div>
+          <svg class="flow" viewBox="0 0 400 70" role="img" aria-label="Workflow: Excel and SQL cleaning, then analysis, then dashboards">
+            <path d="M115 35H145M255 35H285"/>
+            <rect x="2" y="14" width="113" height="42" rx="12"/><text x="58" y="40">Excel + SQL</text>
+            <rect x="145" y="14" width="110" height="42" rx="12"/><text x="200" y="40">Analysis</text>
+            <rect x="285" y="14" width="113" height="42" rx="12"/><text x="341" y="40">Dashboards</text>
+          </svg>
+        </div>
+      <div class="insight"><small>✦ KEY INSIGHTS</small><span class="typed" data-lines="Attrition compared across departments and job roles.|Salary level and years at company examined.|Slicers let users explore employee groups.">Attrition compared across departments and job roles.</span></div>
+      </div>
+      <div class="proj-body">
+        <span class="idx">Project 01 · HR Analytics</span>
+        <h3>HR Analytics Dashboard</h3>
+        <div class="tools"><span>SQL</span><span>Power BI</span><span>Excel</span><span>Tableau</span></div>
+        <ul>
+          <li>Analyzed 50,000 employee records to understand employee attrition and the key patterns behind it.</li>
+          <li>Cleaned and prepared data using Excel and SQL to create structured, analysis-ready datasets.</li>
+          <li>Compared attrition across departments, job roles, salary levels, and years at the company.</li>
+          <li>Built interactive Power BI and Tableau dashboards to visualize workforce and attrition trends.</li>
+          <li>Tracked KPIs including total headcount, attrition rate, and average salary.</li>
+          <li>Implemented interactive slicers so users can filter and explore specific employee groups.</li>
+        </ul>
+        <a class="btn ghost" href="https://github.com/Rakshatham/Hr-Analytics" target="_blank" rel="noopener">View on GitHub <span>↗</span></a>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="visual">
+        <div class="num">02</div>
+        <div>
+          <div class="dash">
+            <div class="kpi"><small>Transactions</small><b>50,000</b></div>
+            <div class="kpi"><small>Failure rate</small><b>3.40%</b></div>
+            <div class="kpi"><small>Fraud rate</small><b>1.11%</b></div>
+          </div>
+          <div class="donuts"><div class="donut"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9155"/><circle class="arc" cx="18" cy="18" r="15.9155" style="--v:74.58" transform="rotate(-90 18 18)"/></svg><div><b>74.58%</b>Debit transactions</div></div><div class="donut"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9155"/><circle class="arc" cx="18" cy="18" r="15.9155" style="--v:47" transform="rotate(-90 18 18)"/></svg><div><b>~47%</b>Mobile App + UPI</div></div></div>
+          <div class="rate">Share of all transactions (bar scale 0–5%)<div><span>Failed</span><span><i style="display:block;--w:68%"></i></span><span>3.40%</span></div><div><span>Fraud</span><span><i style="display:block;--w:22.2%"></i></span><span>1.11%</span></div></div>
+        </div>
+      <div class="insight"><small>✦ KEY INSIGHTS</small><span class="typed" data-lines="Mobile App and UPI carry about 47% of transactions.|Debit makes up 74.58% of transactions.|Spending is spread evenly across merchant categories.">Mobile App and UPI carry about 47% of transactions.</span></div>
+      </div>
+      <div class="proj-body">
+        <span class="idx">Project 02 · Banking Analytics</span>
+        <h3>Banking Analytics Dashboard</h3>
+        <div class="tools"><span>SQL</span><span>Power BI</span><span>Excel</span><span>Tableau</span></div>
+        <ul>
+          <li>Analyzed 50,000 retail banking transactions from 14,458 unique customers, worth INR 148.7 million in total.</li>
+          <li>Created MySQL databases and tables, cleaned date fields, validated date ranges, and wrote SQL queries for metrics and KPIs.</li>
+          <li>Developed an interactive Tableau dashboard featuring a 3.40% transaction failure rate and a 1.11% fraud rate.</li>
+          <li>Integrated filters for year, branch city, customer segment, and account type.</li>
+          <li>Found Mobile App and UPI channels accounted for approximately 47% of all transactions.</li>
+          <li>Found debit transactions made up 74.58% of the total, with spending spread evenly across merchant categories.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- DASHBOARDS -->
+<section id="dashboards" class="wrap">
+  <div class="eyebrow rv">Dashboards</div>
+  <h2 class="title rv">A view of <em>each project</em></h2>
+  <article class="board rv"><header><h3>HR Analytics Dashboard</h3><span class="badge">SAMPLE DATA · not project results</span></header><div class="tiles"><div class="kpi"><small>Employee records (actual)</small><b>50,000</b></div><div class="kpi"><small>Attrition rate (sample)</small><b>16%</b></div><div class="kpi"><small>Avg salary (sample)</small><b>₹6.0 L</b></div><div class="kpi"><small>Employees left (sample)</small><b>8,000</b></div></div><div class="panels"><div class="panel"><h4>Attrition by department (sample)</h4><div class="br"><span>Sales</span><span class="tr"><i style="--w:84.00%"></i></span><span>21%</span></div><div class="br"><span>HR</span><span class="tr"><i style="--w:72.00%"></i></span><span>18%</span></div><div class="br"><span>Operations</span><span class="tr"><i style="--w:64.00%"></i></span><span>16%</span></div><div class="br"><span>IT</span><span class="tr"><i style="--w:52.00%"></i></span><span>13%</span></div></div><div class="panel"><h4>Attrition by salary level (sample)</h4><div class="br"><span>Low</span><span class="tr"><i style="--w:88.00%"></i></span><span>22%</span></div><div class="br"><span>Medium</span><span class="tr"><i style="--w:56.00%"></i></span><span>14%</span></div><div class="br"><span>High</span><span class="tr"><i style="--w:32.00%"></i></span><span>8%</span></div></div><div class="panel"><h4>Attrition by years at company (sample)</h4><div class="br"><span>0–2</span><span class="tr"><i style="--w:96.00%"></i></span><span>24%</span></div><div class="br"><span>3–5</span><span class="tr"><i style="--w:60.00%"></i></span><span>15%</span></div><div class="br"><span>6–10</span><span class="tr"><i style="--w:44.00%"></i></span><span>11%</span></div><div class="br"><span>10+</span><span class="tr"><i style="--w:28.00%"></i></span><span>7%</span></div></div></div></article>
+  <article class="board rv"><header><h3>Banking Analytics Dashboard</h3><span class="badge">PROJECT FIGURES</span></header><div class="tiles"><div class="kpi"><small>Transactions</small><b>50,000</b></div><div class="kpi"><small>Total value</small><b>₹148.7 M</b></div><div class="kpi"><small>Unique customers</small><b>14,458</b></div><div class="kpi"><small>Avg per transaction</small><b>≈ ₹2,974</b></div></div><div class="panels"><div class="panel"><h4>Transaction type</h4><div class="br"><span>Debit</span><span class="tr"><i style="--w:74.58%"></i></span><span>74.58%</span></div><div class="br"><span>Other</span><span class="tr"><i style="--w:25.42%"></i></span><span>25.42%</span></div></div><div class="panel"><h4>Channel share</h4><div class="br"><span>App + UPI</span><span class="tr"><i style="--w:47.00%"></i></span><span>~47%</span></div><div class="br"><span>Others</span><span class="tr"><i style="--w:53.00%"></i></span><span>~53%</span></div></div><div class="panel"><h4>Failure and fraud rate (scale 0–5%)</h4><div class="br"><span>Failed</span><span class="tr"><i style="--w:68.00%"></i></span><span>3.40%</span></div><div class="br"><span>Fraud</span><span class="tr"><i style="--w:22.20%"></i></span><span>1.11%</span></div></div></div></article>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="wrap">
+  <div class="eyebrow rv">05 — Education &amp; Certifications</div>
+  <h2 class="title rv">Always <em>learning</em></h2>
+  <div class="edu-grid">
+    <div class="card rv">
+      <div class="yr">2022 – 2026 · Namakkal</div>
+      <h3>B.Tech – Information Technology</h3>
+      <p>Vivekanandha College of Technology for Women</p>
+      <span class="score">CGPA 7.9 / 10</span>
+    </div>
+    <div class="card rv d1">
+      <div class="yr">2020 – 2022 · Dharmapuri</div>
+      <h3>Higher Secondary Education (12th Grade)</h3>
+      <p>Senthil Matric Hr. Sec. School</p>
+      <span class="score">73%</span>
+    </div>
+  </div>
+  <div class="cert-grid">
+    <div class="card cert rv">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div>
+      <div><h3>Data Analyst Certification Course</h3><p>ExcelR · 2026</p></div>
+    </div>
+    <div class="card cert rv d1">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div>
+      <div><h3>Power BI Dashboard Certification</h3><p>Novitech · 2025</p></div>
+    </div>
+  </div>
+
+  <div class="objective rv">
+    <div class="eyebrow" style="justify-content:center">Career Objective</div>
+    <q>To build a career as a Data Analyst where I turn data into <em>actionable insights</em> and support effective business decisions.</q>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow rv">06 — Contact</div>
+    <a class="big rv" href="mailto:rakshathamurugan@gmail.com">Let's work<span>together →</span></a>
+    <div class="contact-grid">
+      <ul class="links rv">
+        <li><a href="mailto:rakshathamurugan@gmail.com"><div><small>Email</small>rakshathamurugan@gmail.com</div><span>↗</span></a></li>
+        <li><a href="tel:+919943882058"><div><small>Phone</small>9943882058</div><span>↗</span></a></li>
+        <li><a href="https://linkedin.com/in/rakshatha-m-002794284" target="_blank" rel="noopener"><div><small>LinkedIn</small>linkedin.com/in/rakshatha-m-002794284</div><span>↗</span></a></li>
+        <li><a href="https://github.com/Rakshatham" target="_blank" rel="noopener"><div><small>GitHub</small>github.com/Rakshatham</div><span>↗</span></a></li>
+      </ul>
+      <form id="form" class="rv d1">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <textarea name="message" placeholder="Tell me about your project or opportunity" required></textarea>
+        <button class="btn" type="submit">Send message <span>→</span></button>
+        <div class="formmsg" id="formmsg" role="status"></div>
+      </form>
+    </div>
+    <div style="height:clamp(60px,9vw,120px)"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© <span id="yr"></span> Rakshatha M. All rights reserved</span>
+  <span>Designed &amp; built with HTML, CSS &amp; JavaScript</span>
+  <a href="#home">Back to top ↑</a>
+</footer>
+
+<button id="top-btn" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // year
+  $('#yr').textContent=new Date().getFullYear();
+
+  // marquee
+  var items=['SQL','Python','Power BI','Tableau','Advanced Excel','EDA','Data Cleaning','KPI Tracking','Dashboards'];
+  var html=items.map(function(t){return '<span>'+t+'</span>'}).join('');
+  $('#track').innerHTML=html+html;
+
+  // preloader
+  var count=$('#count'),loader=$('#loader'),n=0;
+  function finish(){
+    loader.classList.add('done');
+    setTimeout(function(){$('#h1').classList.add('in');loader.style.display='none'},700);
+  }
+  if(reduce){finish();count.textContent='100'}
+  else{
+    var t=setInterval(function(){
+      n+=Math.ceil(Math.random()*9);
+      if(n>=100){n=100;clearInterval(t);setTimeout(finish,250)}
+      count.textContent=n;
+    },45);
+  }
+
+  // role typewriter
+  var roles=['SQL & Python analysis.','Power BI dashboards.','Tableau storytelling.','KPI tracking & insights.'],ri=0,ci=0,del=false,rEl=$('#role');
+  function type(){
+    var w=roles[ri];
+    rEl.textContent=w.slice(0,ci);
+    if(!del&&ci===w.length){del=true;return setTimeout(type,1600)}
+    if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+    ci+=del?-1:1;
+    setTimeout(type,del?30:70);
+  }
+  if(reduce){rEl.textContent=roles[0]}else{type()}
+
+  // header / progress / top button
+  var header=$('#header'),prog=$('#progress'),topBtn=$('#top-btn');
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.width=(h>0?y/h*100:0)+'%';
+    header.classList.toggle('scrolled',y>40);
+    topBtn.classList.toggle('show',y>700);
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  topBtn.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+  // menu
+  var burger=$('#burger'),menu=$('#menu');
+  function toggle(open){
+    burger.classList.toggle('open',open);menu.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';
+  }
+  burger.addEventListener('click',function(){toggle(!menu.classList.contains('open'))});
+  $$('#menu a').forEach(function(a){a.addEventListener('click',function(){toggle(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
+
+  // active nav link
+  var links=$$('.nav-links a');
+  var secs=links.map(function(a){return $(a.getAttribute('href'))});
+  var so=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)})}
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){s&&so.observe(s)});
+
+  // reveal
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}});
+  },{threshold:.05});
+  $$('.rv').forEach(function(el){ro.observe(el)});
+
+  // counters
+  var co=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'',start=performance.now(),dur=1600;
+      function step(t){
+        var p=Math.min((t-start)/dur,1),v=Math.round(end*(1-Math.pow(1-p,3)));
+        el.textContent=v.toLocaleString('en-IN')+(p===1?suf:'');
+        if(p<1&&!reduce)requestAnimationFrame(step);
+      }
+      if(reduce){el.textContent=end.toLocaleString('en-IN')+suf}else{requestAnimationFrame(step)}
+      co.unobserve(el);
+    });
+  },{threshold:.6});
+  $$('[data-count]').forEach(function(el){co.observe(el)});
+
+  // cursor
+  var cur=$('#cursor');
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    var cx=0,cy=0,tx=0,ty=0;
+    addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;cur.style.opacity=1});
+    (function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
+    $$('a,button,.proj,.skill,.card').forEach(function(el){
+      el.addEventListener('mouseenter',function(){cur.classList.add('big')});
+      el.addEventListener('mouseleave',function(){cur.classList.remove('big')});
+    });
+    // magnetic buttons
+    $$('.btn').forEach(function(b){
+      b.addEventListener('mousemove',function(e){
+        var r=b.getBoundingClientRect();
+        b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)';
+      });
+      b.addEventListener('mouseleave',function(){b.style.transform=''});
+    });
+  }
+
+  // neural network background
+  (function(){
+    var c=$('#neural'),x=c.getContext('2d'),w,h,p=[],mx=-999,my=-999,on=true;
+    if(reduce)return;
+    function size(){
+      w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;p=[];
+      for(var i=0,n=Math.min(90,w/14);i<n;i++)p.push({x:Math.random()*w,y:Math.random()*h,a:(Math.random()-.5)*.5,b:(Math.random()-.5)*.5});
+    }
+    size();addEventListener('resize',size);
+    c.parentNode.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+    new IntersectionObserver(function(es){on=es[0].isIntersecting}).observe(c);
+    function line(a,b,o){x.strokeStyle='rgba(45,212,191,'+o+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+    (function draw(t){
+      requestAnimationFrame(draw);
+      if(!on)return;
+      x.clearRect(0,0,w,h);
+      p.forEach(function(a,i){
+        a.x+=a.a;a.y+=a.b;
+        if(a.x<0||a.x>w)a.a*=-1;
+        if(a.y<0||a.y>h)a.b*=-1;
+        for(var j=i+1;j<p.length;j++){
+          var b=p[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+          if(d<130){
+            line(a,b,(1-d/130)*.45);
+            if((i+j)%17===0){var k=((t||0)/1400+i*.13)%1;x.fillStyle='#e8fbf8';x.fillRect(a.x+(b.x-a.x)*k-1,a.y+(b.y-a.y)*k-1,3,3)}
+          }
+        }
+        if(Math.hypot(a.x-mx,a.y-my)<170)line(a,{x:mx,y:my},.5);
+        x.fillStyle='#5eead4';x.beginPath();x.arc(a.x,a.y,2,0,7);x.fill();
+      });
+    })();
+  })();
+
+  // typed insights
+  if(!reduce)$$('.typed').forEach(function(el){
+    var l=el.dataset.lines.split('|'),i=0,n=0;
+    (function tick(){
+      el.textContent=l[i].slice(0,++n)+'▍';
+      if(n<l[i].length)return setTimeout(tick,35);
+      setTimeout(function(){i=(i+1)%l.length;n=0;tick()},2200);
+    })();
+  });
+
+  // contact form -> opens the visitor's email app
+  $('#form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target,name=f.name.value.trim(),email=f.email.value.trim(),msg=f.message.value.trim();
+    var body='Hi Rakshatha,\n\n'+msg+'\n\nFrom: '+name+' ('+email+')';
+    location.href='mailto:rakshathamurugan@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+name)+'&body='+encodeURIComponent(body);
+    $('#formmsg').textContent='Opening your email app… thank you!';
+    f.reset();
+  });
+})();
+</script>
+</body>
+</html>
